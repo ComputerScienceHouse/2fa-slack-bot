@@ -15,8 +15,8 @@ def get_available_services():
     """Get all available 2FA services from environment variables"""
     services = {}
     for key, value in os.environ.items():
-        if key.startswith("2FA_TOKEN_"):
-            service_name = key[10:].lower()  # Remove "2FA_TOKEN_" prefix and lowercase
+        if key.startswith("TOKEN_2FA_"):
+            service_name = key[10:].lower()  # Remove "TOKEN_2FA_" prefix and lowercase
             # Clean the token to ensure Base32 compatibility
             cleaned_token = clean_token_for_base32(value)
             services[service_name] = cleaned_token
