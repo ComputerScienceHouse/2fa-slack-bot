@@ -153,3 +153,4 @@ if __name__ == "__main__":
     handler = SocketModeHandler(app, os.environ.get("SLACK_APP_TOKEN"))
     print("⚡️ Slack 2FA app is running!")
     handler.start()
+    print("HI")
