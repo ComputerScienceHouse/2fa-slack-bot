@@ -18,7 +18,7 @@ Users can trigger the app by typing `/2fa [service_name]` in any Slack approved 
 - `/2fa github` - Generates a token for GitHub
 - `/2fa email` - Generates a token for Email
 
-The app looks for environment variables with the prefix `2FA_TOKEN_` (like `2FA_TOKEN_GITHUB`, `2FA_TOKEN_EMAIL`) and uses those secrets to generate the appropriate TOTP codes.
+The app looks for environment variables with the prefix `TOKEN_2FA_` (like `TOKEN_2FA_GITHUB`, `TOKEN_2FA_EMAIL`) and uses those secrets to generate the appropriate TOTP codes.
 
 ## Installation
 
@@ -33,7 +33,7 @@ The app looks for environment variables with the prefix `2FA_TOKEN_` (like `2FA_
 1. **Clone the repository**
 
 ```bash
-git clone https://github.com/yourusername/slack-2fa-app.git
+git clone https://github.com/ComputerScienceHouse/slack-2fa-app.git
 cd slack-2fa-app
 ```
 
@@ -75,9 +75,9 @@ Create a `.env` file with your tokens and 2FA secrets:
 ```
 SLACK_BOT_TOKEN=xoxb-your-bot-token
 SLACK_APP_TOKEN=xapp-your-app-token
-2FA_TOKEN_GITHUB=your-github-totp-secret
-2FA_TOKEN_EMAIL=your-email-totp-secret
-2FA_TOKEN_AWS=your-aws-totp-secret
+TOKEN_2FA_GITHUB=your-github-totp-secret
+TOKEN_2FA_EMAIL=your-email-totp-secret
+TOKEN_2FA_AWS=your-aws-totp-secret
 ALLOWED_CHANNEL_IDS=C012345ABCDE,C098765FGHIJ  # List of allowed channels (optional)
 # Add more services as needed
 ```
@@ -94,7 +94,7 @@ python app.py
 1. **Clone the repository**
 
 ```bash
-git clone https://github.com/yourusername/slack-2fa-app.git
+git clone https://github.com/ComputerScienceHouse/slack-2fa-app.git
 cd slack-2fa-app
 ```
 
@@ -117,7 +117,7 @@ docker-compose logs -f
 To add a new 2FA service:
 
 1. Get the TOTP secret for the service (usually shown as a QR code or text during 2FA setup)
-2. Add a new environment variable in your `.env` file with the pattern `2FA_TOKEN_SERVICENAME=your-secret`
+2. Add a new environment variable in your `.env` file with the pattern `TOKEN_2FA_SERVICENAME=your-secret`
 3. Restart the app
 
 The new service will be automatically detected and available via `/2fa servicename`.
